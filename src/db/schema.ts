@@ -42,7 +42,8 @@ export const messages = pgTable("messages", {
   body: text("body").notNull(),
   /** Set by the submit form so a double submit cannot create two rows. */
   idempotencyKey: text("idempotency_key").unique(),
-  createdAt: timestamp("created_at", { withTimezone: true })
+  /** Millisecond precision: this is the keyset pagination sort key. */
+  createdAt: timestamp("created_at", { withTimezone: true, precision: 3 })
     .notNull()
     .defaultNow(),
 });

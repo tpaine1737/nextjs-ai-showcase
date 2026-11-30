@@ -38,4 +38,14 @@ export const MIGRATIONS: { id: string; sql: string }[] = [
       );
     `,
   },
+  {
+    id: "0002_inbox_indexes",
+    sql: `
+      -- Cursors are built from JS Dates (millisecond precision). Store the
+      -- sort key at the same precision so a cursor matches its row exactly.
+      ALTER TABLE messages ALTER COLUMN created_at TYPE timestamptz(3);
+      CREATE INDEX IF NOT EXISTS messages_created_at_id_idx ON messages (created_at DESC, id DESC);
+      CREATE INDEX IF NOT EXISTS triages_category_priority_idx ON triages (category, priority);
+    `,
+  },
 ];
