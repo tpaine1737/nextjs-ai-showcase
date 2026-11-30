@@ -22,6 +22,7 @@ export const metadata: Metadata = {
 const NAV = [
   { href: "/", label: "Inbox" },
   { href: "/new", label: "New message" },
+  { href: "/batch", label: "Batch" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
