@@ -19,7 +19,10 @@ export const metadata: Metadata = {
     "Next.js + TypeScript + Postgres demo: AI triage with schema-checked structured output, streaming batch jobs and measured query performance.",
 };
 
-const NAV = [{ href: "/", label: "Inbox" }];
+const NAV = [
+  { href: "/", label: "Inbox" },
+  { href: "/new", label: "New message" },
+];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

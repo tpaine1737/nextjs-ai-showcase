@@ -22,9 +22,14 @@ export default async function InboxPage({ searchParams }: PageProps<"/">) {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Inbox</h1>
-        <p className="text-sm text-zinc-500">{inbox.total.toLocaleString("en")} messages match</p>
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Inbox</h1>
+          <p className="text-sm text-zinc-500">{inbox.total.toLocaleString("en")} messages match</p>
+        </div>
+        <Link href="/new" className="rounded-md bg-zinc-900 px-3 py-2 text-sm font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900">
+          New message
+        </Link>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -58,7 +63,7 @@ export default async function InboxPage({ searchParams }: PageProps<"/">) {
         <div className="rounded-lg border border-dashed border-zinc-300 p-10 text-center dark:border-zinc-700">
           <p className="font-medium">No messages here yet</p>
           <p className="mt-1 text-sm text-zinc-500">
-            Run <code className="font-mono">npm run seed</code> to load sample messages.
+            Paste a customer message on the New message page, or run <code className="font-mono">npm run seed</code>.
           </p>
         </div>
       ) : (
