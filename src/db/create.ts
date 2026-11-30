@@ -15,20 +15,23 @@ type CreateDbOptions = {
   url?: string;
   /** PGlite data directory. Omit for an in-memory database (tests, benchmarks). */
   dataDir?: string;
+  /** Called for every SQL statement; the benchmark uses it to count queries. */
+  onQuery?: (query: string) => void;
 };
 
 export async function createDb(options: CreateDbOptions = {}): Promise<Db> {
+  const logger = options.onQuery ? { logQuery: (query: string) => options.onQuery?.(query) } : undefined;
   let db: Db;
   if (options.url) {
     const client = postgres(options.url, { max: 10 });
     // Both drivers expose the same query builder; the cast only aligns the
     // driver-specific result type so the rest of the app sees one `Db` type.
-    db = drizzlePostgres(client, { schema }) as unknown as Db;
+    db = drizzlePostgres(client, { schema, logger }) as unknown as Db;
   } else {
     // PGlite creates its own directory but not missing parents.
     if (options.dataDir) mkdirSync(dirname(options.dataDir), { recursive: true });
     const client = options.dataDir ? new PGlite(options.dataDir) : new PGlite();
-    db = drizzlePglite(client, { schema });
+    db = drizzlePglite(client, { schema, logger });
   }
   await migrate(db);
   return db;

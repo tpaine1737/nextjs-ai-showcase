@@ -4,7 +4,7 @@ import { createMockProvider, createScriptedProvider, heuristicTriage } from "@/l
 import { TriageError } from "@/lib/ai";
 import { BatchRequestSchema, readEvents, streamBatch, type BatchEvent } from "@/lib/batch";
 import { runPool } from "@/lib/concurrency";
-import { listInbox } from "@/lib/inbox";
+import { getStats } from "@/lib/inbox";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -73,8 +73,7 @@ describe("streamBatch", () => {
     expect(events.filter((e) => e.type === "done")).toHaveLength(6);
     expect(events.at(-1)).toMatchObject({ type: "end", succeeded: 6, failed: 0, cancelled: false });
 
-    const inbox = await listInbox(db, { page: 1 });
-    expect(inbox.total).toBe(6);
+    expect((await getStats(db)).total).toBe(6);
   });
 
   it("reports a failed item without stopping the others", async () => {
@@ -102,8 +101,7 @@ describe("streamBatch", () => {
       }
     }
     await sleep(150);
-    const inbox = await listInbox(db, { page: 1 });
-    expect(inbox.total).toBeLessThan(6);
+    expect((await getStats(db)).total).toBeLessThan(6);
   });
 
   it("rejects an empty or oversized batch", () => {
